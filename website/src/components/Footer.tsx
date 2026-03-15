@@ -1,4 +1,6 @@
 const githubRepoUrl = "https://github.com/garrettsiegel/stripe-ez";
+const githubSponsorUrl = "https://github.com/sponsors/garrettsiegel";
+const koFiUrl = "https://ko-fi.com/garrettsiegel";
 
 export function Footer() {
   return (
@@ -11,6 +13,12 @@ export function Footer() {
           teammate can understand in minutes.
         </p>
         <div className="cta__actions">
+          <a className="button button--primary" href={githubSponsorUrl} target="_blank" rel="noreferrer">
+            Sponsor on GitHub
+          </a>
+          <a className="button button--secondary" href={koFiUrl} target="_blank" rel="noreferrer">
+            Support on Ko-fi
+          </a>
           <a className="button button--primary" href={githubRepoUrl} target="_blank" rel="noreferrer">
             Open GitHub
           </a>

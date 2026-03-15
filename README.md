@@ -1,6 +1,8 @@
 # stripe-ez
 
 [![Socket Security](https://github.com/garrettsiegel/stripe-ez/actions/workflows/socket.yml/badge.svg)](https://github.com/garrettsiegel/stripe-ez/actions/workflows/socket.yml)
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/garrettsiegel)
+[![Ko-fi](https://img.shields.io/badge/Sponsor-Ko--fi-ff5f5f?logo=kofi&logoColor=white)](https://ko-fi.com/garrettsiegel)
 
 Zero-friction Stripe setup CLI.
 
@@ -8,8 +10,10 @@ Zero-friction Stripe setup CLI.
 
 ## Links
 
-- Website: https://stripe-ez.com
-- Repository: https://github.com/garrettsiegel/stripe-ez
+- Website: [stripe-ez.com](https://stripe-ez.com)
+- Repository: [github.com/garrettsiegel/stripe-ez](https://github.com/garrettsiegel/stripe-ez)
+- Sponsor: [github.com/sponsors/garrettsiegel](https://github.com/sponsors/garrettsiegel)
+- Ko-fi: [ko-fi.com/garrettsiegel](https://ko-fi.com/garrettsiegel)
 
 ## What It Does
 
@@ -47,7 +51,7 @@ This repo also includes the Stripe EZ marketing website.
 
 Live site:
 
-- https://stripe-ez.com
+- [stripe-ez.com](https://stripe-ez.com)
 
 Run locally:
 
