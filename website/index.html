@@ -29,16 +29,26 @@
     />
     <meta name="twitter:image" content="https://stripe-ez.com/media/og-image.png" />
     <title>Stripe EZ | Stripe Setup Orchestration</title>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JTNC8J1MHH"></script>
     <script>
       (function () {
         var measurementId = "G-JTNC8J1MHH";
         var consentKey = "analytics_consent";
-        var scriptId = "ga-gtag-script";
 
         window.dataLayer = window.dataLayer || [];
         window.gtag = window.gtag || function () {
           dataLayer.push(arguments);
         };
+
+        gtag("js", new Date());
+        gtag("consent", "default", {
+          ad_storage: "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied",
+          analytics_storage: "denied",
+          wait_for_update: 500,
+        });
+        gtag("config", measurementId, { send_page_view: false });
 
         function hasConsent() {
           try {
@@ -48,23 +58,14 @@
           }
         }
 
-        function loadAnalytics() {
-          if (document.getElementById(scriptId)) {
-            return;
-          }
-
-          var script = document.createElement("script");
-          script.id = scriptId;
-          script.async = true;
-          script.src = "https://www.googletagmanager.com/gtag/js?id=" + measurementId;
-          document.head.appendChild(script);
-
-          gtag("js", new Date());
-          gtag("config", measurementId);
-        }
-
         function disableAnalytics() {
           window["ga-disable-" + measurementId] = true;
+          gtag("consent", "update", {
+            ad_storage: "denied",
+            ad_user_data: "denied",
+            ad_personalization: "denied",
+            analytics_storage: "denied",
+          });
         }
 
         window.enableAnalytics = function () {
@@ -75,7 +76,13 @@
           }
 
           window["ga-disable-" + measurementId] = false;
-          loadAnalytics();
+          gtag("consent", "update", {
+            ad_storage: "granted",
+            ad_user_data: "granted",
+            ad_personalization: "granted",
+            analytics_storage: "granted",
+          });
+          gtag("event", "page_view");
         };
 
         window.disableAnalytics = function () {
