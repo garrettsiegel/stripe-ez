@@ -4,6 +4,7 @@ import { Hero } from "./components/Hero";
 import { Features } from "./components/Features";
 import { HowItWorks } from "./components/HowItWorks";
 import { Footer } from "./components/Footer";
+import { ConsentBanner } from "./components/ConsentBanner";
 
 const themeStorageKey = "stripe-ez-theme";
 
@@ -70,6 +71,7 @@ export default function App() {
         <HowItWorks />
       </main>
       <Footer />
+      <ConsentBanner />
     </div>
   );
 }

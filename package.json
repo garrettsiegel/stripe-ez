@@ -1,6 +1,6 @@
 {
   "name": "stripe-ez",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "description": "Set up Stripe payments in under 5 minutes with a guided CLI",
   "license": "MIT",
   "repository": {
@@ -27,6 +27,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "doctor": "npm --prefix website run doctor",
     "lint": "tsc --noEmit",
     "prepublishOnly": "npm run build"
   },

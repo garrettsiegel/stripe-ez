@@ -29,6 +29,72 @@
     />
     <meta name="twitter:image" content="https://stripe-ez.com/media/og-image.png" />
     <title>Stripe EZ | Stripe Setup Orchestration</title>
+    <script>
+      (function () {
+        var measurementId = "G-JTNC8J1MHH";
+        var consentKey = "analytics_consent";
+        var scriptId = "ga-gtag-script";
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function () {
+          dataLayer.push(arguments);
+        };
+
+        function hasConsent() {
+          try {
+            return localStorage.getItem(consentKey) === "granted";
+          } catch (_error) {
+            return false;
+          }
+        }
+
+        function loadAnalytics() {
+          if (document.getElementById(scriptId)) {
+            return;
+          }
+
+          var script = document.createElement("script");
+          script.id = scriptId;
+          script.async = true;
+          script.src = "https://www.googletagmanager.com/gtag/js?id=" + measurementId;
+          document.head.appendChild(script);
+
+          gtag("js", new Date());
+          gtag("config", measurementId);
+        }
+
+        function disableAnalytics() {
+          window["ga-disable-" + measurementId] = true;
+        }
+
+        window.enableAnalytics = function () {
+          try {
+            localStorage.setItem(consentKey, "granted");
+          } catch (_error) {
+            // Ignore storage failures and continue enabling for this session.
+          }
+
+          window["ga-disable-" + measurementId] = false;
+          loadAnalytics();
+        };
+
+        window.disableAnalytics = function () {
+          try {
+            localStorage.setItem(consentKey, "denied");
+          } catch (_error) {
+            // Ignore storage failures; disabling still applies in memory.
+          }
+
+          disableAnalytics();
+        };
+
+        if (hasConsent()) {
+          window.enableAnalytics();
+        } else {
+          disableAnalytics();
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
