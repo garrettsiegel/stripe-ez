@@ -12,6 +12,12 @@ Release process note:
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-03-19
+
+### Changed
+
+- Simplified README to an npx-first quickstart with clearer, beginner-friendly CLI usage instructions.
+
 ## [1.1.1] - 2026-03-19
 
 ### Fixed

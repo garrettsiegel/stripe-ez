@@ -32,249 +32,93 @@ Zero-friction Stripe setup CLI.
 
 Stripe CLI is optional, but recommended for easiest auth and local webhook testing.
 
-## Install And Run
+## Quick Start
 
-For local development in this repo:
-
-```bash
-npm install
-npm run dev
-```
-
-As a published CLI:
+Run the CLI directly with `npx`:
 
 ```bash
 npx stripe-ez
 ```
 
-## Pre-PR Quality Checks
+That command launches the guided setup.
 
-Run these before opening a pull request for CLI changes:
+## Easiest First Run
 
-```bash
-npm run typecheck
-npm test
-```
+1. Run `npx stripe-ez`.
+2. Choose `test` mode.
+3. Pick Stripe CLI login when prompted (recommended).
+4. Select your product type and checkout type.
+5. Let stripe-ez generate your config and snippet output.
 
-For repository-wide checks (including non-CLI surfaces), see `CONTRIBUTING.md`.
+## Common Commands
 
-## Release Notes Workflow
-
-Before creating a release tag:
-
-1. Run `npm run release:prep -- <version>` to bump `package.json` and promote `CHANGELOG.md` `Unreleased` notes into a dated version section.
-2. Run `npm run release:verify -- v<version>` to verify tag, package version, and changelog section are aligned.
-3. Keep changelog entries grouped under `Added`, `Changed`, `Fixed`, and `Security` when applicable.
-4. Ensure user-visible behavior in release notes matches merged PRs.
-5. Create and push the version tag after checks are green.
-
-Example:
+Use `npx stripe-ez` for everything:
 
 ```bash
-npm run release:prep -- 1.1.0 --dry-run
-npm run release:prep -- 1.1.0
-npm run release:verify -- v1.1.0
+npx stripe-ez
+npx stripe-ez init
+npx stripe-ez add-product
+npx stripe-ez status
+npx stripe-ez reset
 ```
 
-## Commands
-
-| Command | Description | Notes |
-|---|---|---|
-| `stripe-ez` | Default guided setup flow | Same behavior as `stripe-ez init` |
-| `stripe-ez init` | Full guided setup flow | Supports `--no-banner` |
-| `stripe-ez add-product` | Add product/prices to existing setup | Requires `STRIPE_SECRET_KEY` in env |
-| `stripe-ez status` | Show local setup summary and optionally check Stripe connectivity | Set `STRIPE_SECRET_KEY` |
-| `stripe-ez reset` | Remove local `.stripe-ez.json` | Does not delete Stripe resources |
-
-Global option:
-
-- `--no-banner` skips startup banner output
-
-## Guided Setup Flow
-
-When you run `stripe-ez` or `stripe-ez init`, the CLI walks through:
-
-1. Stripe mode and auth
-	- Choose `test` or `live` mode
-	- Choose auth method:
-	  - Stripe CLI login (recommended)
-	  - Manual API key paste
-2. Product model
-	- One-time, subscription, both, or donation
-3. Currency selection
-	- USD always included
-	- Optional: EUR, GBP, CAD, AUD, JPY
-4. Checkout type
-	- Hosted checkout
-	- Payment links
-	- Embedded flow
-5. Optional setup
-	- Webhooks
-	- Customer portal
-	- Tax behavior
-6. Output generation choices
-	- `.env` file
-	- Framework snippet
-	- Payment links (if selected)
-
-If an existing setup file is found, you can choose to:
-
-- `update` existing setup
-- `replace` with a fresh setup
-- `reuse` and skip Stripe changes
-
-## Walkthrough With Examples
-
-### Example 1: First-Time Setup (Recommended)
-
-Run the guided flow:
+You can also hide the startup banner:
 
 ```bash
-npm run dev
+npx stripe-ez --no-banner
 ```
 
-Typical choices:
+## What You Get
 
-- Mode: `test`
-- Auth: Stripe CLI login
-- Use case: subscriptions
-- Currencies: USD only
-- Checkout: hosted
-- Webhooks: yes
-- Portal: yes
-- Tax: automatic
+After setup, stripe-ez can generate:
 
-Expected result:
+1. `.stripe-ez.json` (private local state)
+2. `stripe-config.json` (safe public app config)
+3. `.env` (private secrets and IDs)
+4. Framework starter snippets (Next.js, Express, React, Vanilla, Raw)
+5. Payment link URLs (when payment links are enabled)
 
-- Stripe products/prices created
-- Local config written
-- `stripe-config.json` written
-- Optional `.env` written
-- Framework snippet printed to terminal
+## Add Products Later
 
-### Example 2: Add A Product Later
-
-Set your key, then run add-product:
+If you already have a setup and want to add more products:
 
 ```bash
 export STRIPE_SECRET_KEY=YOUR_STRIPE_SECRET_KEY
-npm run dev -- add-product
+npx stripe-ez add-product
 ```
 
-Expected result:
+## Check Your Setup
 
-- New product/price added in Stripe
-- Local `.stripe-ez.json` updated
-
-### Example 3: View Current Status
-
-Local summary only:
+Show local config summary:
 
 ```bash
-npm run dev -- status
+npx stripe-ez status
 ```
 
-Summary plus connectivity check:
+Check Stripe connectivity too:
 
 ```bash
-STRIPE_SECRET_KEY=YOUR_STRIPE_SECRET_KEY npm run dev -- status
+STRIPE_SECRET_KEY=YOUR_STRIPE_SECRET_KEY npx stripe-ez status
 ```
 
-Expected result:
+## Local Webhook Testing
 
-- Prints current local setup summary
-- If key is valid, prints connection check success
-
-### Example 4: Local Webhook Testing
-
-If your webhook URL is local (for example `http://localhost:3000/api/webhooks/stripe`), use Stripe CLI forwarding:
+If your webhook endpoint is local, forward Stripe events with Stripe CLI:
 
 ```bash
 stripe listen --forward-to http://localhost:3000/api/webhooks/stripe
 ```
 
-Then place the printed webhook secret in `.env` as `STRIPE_WEBHOOK_SECRET`.
+Then set `STRIPE_WEBHOOK_SECRET` in your `.env`.
 
-### Example 5: Generate Payment Links
+## Safety Tips
 
-In setup, choose checkout type `payment_links`, then select the Payment Links output option.
-
-Expected result:
-
-- CLI prints a shareable URL for each created price
-
-## Generated Files And Outputs
-
-After setup, you can get:
-
-1. `.stripe-ez.json` (private)
-	- Full local setup state (account, mode, products/prices, checkout type, optional webhook/portal/tax settings)
-2. `stripe-config.json` (safe to commit)
-	- Public config for app usage
-3. `.env` (private)
-	- Includes keys like `STRIPE_SECRET_KEY`
-	- Includes generated price ID env vars per product/price
-	- Includes webhook, portal, and tax vars when configured
-4. Framework snippet output
-	- Next.js (App Router)
-	- Next.js (Pages Router)
-	- Express / Node.js
-	- React
-	- Vanilla HTML/JS
-	- Raw API example
-5. Payment link URLs (if selected)
-
-## Development Scripts
+Before sharing your repo, remove local secrets:
 
 ```bash
-npm run dev         # run CLI from src/
-npm run build       # compile TypeScript to dist/
-npm run typecheck   # tsc --noEmit
-npm run lint        # same as typecheck in this project
-npm test            # run test suite once
-npm run test:watch  # run tests in watch mode
+rm -f .env .stripe-ez.json
 ```
 
-## Demo Mode (Safe, Fake Data)
+## Need More Details?
 
-This repo includes a fake local config for smoke checks.
-
-```bash
-cp .stripe-ez.demo.json .stripe-ez.json
-npm run dev -- status
-```
-
-Or run:
-
-```bash
-zsh scripts/demo-smoke.sh
-```
-
-Note: demo data is intentionally fake and will not authenticate to real Stripe APIs.
-
-## Safe Sharing Checklist
-
-Before sharing or committing, remove generated local files with secrets:
-
-```bash
-rm -f .env .stripe-ez.json stripe-config.json
-```
-
-Regenerate later with:
-
-```bash
-npm run dev
-```
-
-## Publish
-
-```bash
-npm run build
-npm publish
-```
-
-After publishing, users can run:
-
-```bash
-npx stripe-ez
-```
+For contributor and release workflow documentation, see `CONTRIBUTING.md` and `CHANGELOG.md`.
