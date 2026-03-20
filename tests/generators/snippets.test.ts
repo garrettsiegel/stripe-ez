@@ -122,14 +122,14 @@ describe('checkout snippet generators', () => {
     expect(react).toContain('setLoading(false);');
 
     expect(vanilla).toContain("'X-Request-Id': crypto.randomUUID()");
-    expect(vanilla).toContain("priceId: 'price_starter'");
+    expect(vanilla).toContain('priceId: "price_starter"');
     expect(vanilla).toContain('throw new Error(data.error || \'Checkout failed\')');
   });
 
   it('generates raw snippet fallback values when no products exist', () => {
     const out = generateRawSnippet(makeConfig([]));
-    expect(out).toContain("mode: 'payment'");
-    expect(out).toContain("price: 'price_xxx'");
+    expect(out).toContain('mode: "payment"');
+    expect(out).toContain('price: "price_xxx"');
     expect(out).toContain('idempotencyKey: `checkout:${requestId}:price_xxx`');
   });
 
@@ -145,8 +145,25 @@ describe('checkout snippet generators', () => {
       ])
     );
 
-    expect(out).toContain("mode: 'subscription'");
-    expect(out).toContain("price: 'price_sub'");
+    expect(out).toContain('mode: "subscription"');
+    expect(out).toContain('price: "price_sub"');
+  });
+
+  it('escapes quote characters when embedding price IDs in generated snippets', () => {
+    const config = makeConfig([
+      {
+        name: 'Quoted',
+        stripeProductId: 'prod_q',
+        type: 'one_time',
+        prices: [{ amount: 400, currency: 'usd', stripePriceId: 'price_\"quoted\"', envVarName: 'Q' }]
+      }
+    ]);
+
+    const vanilla = generateVanillaSnippet(config);
+    const raw = generateRawSnippet(config);
+
+    expect(vanilla).toContain('priceId: "price_\\\"quoted\\\""');
+    expect(raw).toContain('price: "price_\\\"quoted\\\""');
   });
 });
 

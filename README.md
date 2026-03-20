@@ -47,50 +47,16 @@ As a published CLI:
 npx stripe-ez
 ```
 
-## Website
-
-This repo also includes the Stripe EZ marketing website.
-
-Live site:
-
-- [stripe-ez.com](https://stripe-ez.com)
-
-Run locally:
-
-```bash
-cd website
-npm install
-npm run dev
-```
-
-Website scripts:
-
-```bash
-npm run build      # type-check + production build
-npm run preview    # preview production build locally
-npm run typecheck  # TypeScript project check
-npm run test       # website test suite
-npm run doctor     # react-doctor scan
-```
-
 ## Pre-PR Quality Checks
 
-Run these before opening a pull request:
-
-```bash
-npm run check:all
-```
-
-Equivalent expanded commands:
+Run these before opening a pull request for CLI changes:
 
 ```bash
 npm run typecheck
 npm test
-npm run --prefix website test
-npm run --prefix website typecheck
-npm run --prefix website build
-npm run --prefix website doctor
 ```
+
+For repository-wide checks (including non-CLI surfaces), see `CONTRIBUTING.md`.
 
 ## Release Notes Workflow
 

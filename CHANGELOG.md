@@ -12,6 +12,16 @@ Release process note:
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-03-19
+
+### Fixed
+
+- Hardened generated Vanilla and Raw snippets by JSON-escaping embedded price IDs to avoid unsafe literal interpolation edge cases.
+
+### Changed
+
+- README is now CLI-focused and no longer includes website setup/test instructions.
+
 ## [1.1.0] - 2026-03-19
 
 ### Added
