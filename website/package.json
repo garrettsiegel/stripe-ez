@@ -10,7 +10,10 @@
     "typecheck": "tsc -b",
     "test": "vitest run",
     "test:watch": "vitest",
-    "doctor": "react-dr-cli . --yes --verbose"
+    "doctor": "react-dr-cli . --yes --verbose",
+    "og:generate": "playwright install chromium && node ./scripts/generate-og-image.mjs",
+    "og:generate:light": "playwright install chromium && node ./scripts/generate-og-image.mjs light",
+    "og:generate:all": "playwright install chromium && node ./scripts/generate-og-image.mjs && node ./scripts/generate-og-image.mjs light"
   },
   "dependencies": {
     "react": "^19.1.0",
@@ -27,6 +30,7 @@
     "@vitejs/plugin-react": "^4.3.4",
     "axe-core": "^4.11.0",
     "jsdom": "^29.0.0",
+    "playwright": "^1.58.2",
     "react-dr-cli": "^1.0.0",
     "typescript": "^5.8.3",
     "vite": "^6.3.5",

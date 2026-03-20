@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap");
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --bg: #000000;
+        --surface: #111111;
+        --surface-soft: #0a0a0a;
+        --border: rgba(255, 255, 255, 0.12);
+        --text: #ededed;
+        --text-soft: #a1a1a1;
+        --text-muted: #555555;
+        --accent: #0070f3;
+      }
+
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        font-family: "Inter", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(900px 500px at 85% -5%, rgba(0, 112, 243, 0.2), transparent 60%),
+          radial-gradient(600px 320px at -5% 90%, rgba(0, 112, 243, 0.15), transparent 64%),
+          var(--bg);
+        position: relative;
+      }
+
+      .frame {
+        position: absolute;
+        inset: 26px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 8px;
+        pointer-events: none;
+      }
+
+      .layout {
+        position: absolute;
+        inset: 60px;
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 48px;
+      }
+
+      .left {
+        align-self: center;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 16px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: var(--accent);
+        box-shadow: 0 0 20px rgba(0, 112, 243, 0.8);
+      }
+
+      h1 {
+        margin-top: 18px;
+        font-size: 72px;
+        line-height: 1.02;
+        letter-spacing: -0.035em;
+        max-width: 16ch;
+        color: var(--text);
+      }
+
+      h1 .accent {
+        color: var(--accent);
+      }
+
+      .subtitle {
+        margin-top: 18px;
+        max-width: 44ch;
+        font-size: 24px;
+        line-height: 1.45;
+        color: var(--text-soft);
+      }
+
+      .meta {
+        margin-top: 28px;
+        display: inline-flex;
+        align-items: center;
+        gap: 16px;
+        padding: 10px 14px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      .meta .wordmark {
+        font-weight: 600;
+        font-size: 22px;
+        letter-spacing: -0.015em;
+      }
+
+      .meta .descriptor {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 14px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+
+      .right {
+        align-self: center;
+      }
+
+      .terminal {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+        background: var(--surface-soft);
+        box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
+      }
+
+      .terminal-top {
+        height: 42px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 0 14px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+
+      .dot.red { background: #ff5f57; }
+      .dot.amber { background: #febc2e; }
+      .dot.green { background: #28c840; }
+
+      .terminal-body {
+        padding: 16px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 18px;
+        line-height: 1.72;
+      }
+
+      .badge {
+        display: inline-block;
+        margin-bottom: 12px;
+        color: var(--text-muted);
+        font-size: 13px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .line {
+        display: grid;
+        grid-template-columns: 20px 1fr;
+        gap: 10px;
+        color: #b9b9b9;
+      }
+
+      .prompt {
+        color: var(--accent);
+      }
+
+      .stats {
+        margin-top: 10px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      .stat {
+        background: var(--surface);
+        padding: 12px 14px;
+      }
+
+      .stat strong {
+        display: block;
+        font-size: 22px;
+        letter-spacing: -0.02em;
+      }
+
+      .stat span {
+        display: block;
+        margin-top: 2px;
+        font-size: 12px;
+        font-family: "JetBrains Mono", monospace;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--text-muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame" aria-hidden="true"></div>
+    <main class="layout">
+      <section class="left">
+        <div class="eyebrow">Built for fast shipping teams</div>
+        <h1>
+          Stripe setup that reads like an <span class="accent">execution plan</span>.
+        </h1>
+        <p class="subtitle">
+          Guided CLI flow for auth, products, checkout, and optional webhooks with production-ready output.
+        </p>
+        <div class="meta">
+          <span class="wordmark">Stripe EZ</span>
+          <span class="descriptor">stripe-ez.com</span>
+        </div>
+      </section>
+      <section class="right" aria-hidden="true">
+        <div class="terminal">
+          <div class="terminal-top">
+            <span class="dot red"></span>
+            <span class="dot amber"></span>
+            <span class="dot green"></span>
+          </div>
+          <div class="terminal-body">
+            <span class="badge">Guided setup flow</span>
+            <div class="line"><span class="prompt">$</span><span>npx stripe-ez init --no-banner</span></div>
+            <div class="line"><span class="prompt">?</span><span>Mode: test</span></div>
+            <div class="line"><span class="prompt">?</span><span>Auth: Stripe CLI login</span></div>
+            <div class="line"><span class="prompt">?</span><span>Workflow: subscriptions + checkout</span></div>
+            <div class="line"><span class="prompt">→</span><span>Generated: config + env + webhook</span></div>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>5 min</strong><span>first setup</span></div>
+          <div class="stat"><strong>6</strong><span>framework outputs</span></div>
+          <div class="stat"><strong>1 flow</strong><span>auth to webhooks</span></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
