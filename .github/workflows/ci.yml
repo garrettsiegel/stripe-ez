@@ -6,7 +6,7 @@ on:
     branches: [main]
 
 jobs:
-  build:
+  cli:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -18,3 +18,31 @@ jobs:
       - run: npm run typecheck
       - run: npm test -- --coverage
       - run: npm pack --dry-run
+
+  website:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a # v4.2.0
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - run: npm ci --prefix website
+      - run: npm run --prefix website test
+      - run: npm run --prefix website typecheck
+      - run: npm run --prefix website build
+      - run: npm run --prefix website doctor
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a # v4.2.0
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npm ci --prefix website
+      - run: npm audit --prefix website --audit-level=high

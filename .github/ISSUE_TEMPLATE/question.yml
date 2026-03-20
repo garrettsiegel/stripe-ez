@@ -1,0 +1,27 @@
+name: Question
+description: Ask for help with setup, configuration, or generated snippets.
+title: "question: "
+labels:
+  - question
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      placeholder: What do you need help with?
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Share your stack, framework, and what you've already tried.
+      placeholder: Next.js app router, Stripe test mode, tried ...
+
+  - type: textarea
+    id: output
+    attributes:
+      label: Relevant output
+      description: Paste command output or errors.
+      render: shell

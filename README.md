@@ -14,6 +14,8 @@ Zero-friction Stripe setup CLI.
 - Repository: [github.com/garrettsiegel/stripe-ez](https://github.com/garrettsiegel/stripe-ez)
 - Sponsor: [github.com/sponsors/garrettsiegel](https://github.com/sponsors/garrettsiegel)
 - Ko-fi: [ko-fi.com/garrettsiegel](https://ko-fi.com/garrettsiegel)
+- Contributing: [CONTRIBUTING.md](./CONTRIBUTING.md)
+- Changelog: [CHANGELOG.md](./CHANGELOG.md)
 
 ## What It Does
 
@@ -67,6 +69,45 @@ Website scripts:
 npm run build      # type-check + production build
 npm run preview    # preview production build locally
 npm run typecheck  # TypeScript project check
+npm run test       # website test suite
+npm run doctor     # react-doctor scan
+```
+
+## Pre-PR Quality Checks
+
+Run these before opening a pull request:
+
+```bash
+npm run check:all
+```
+
+Equivalent expanded commands:
+
+```bash
+npm run typecheck
+npm test
+npm run --prefix website test
+npm run --prefix website typecheck
+npm run --prefix website build
+npm run --prefix website doctor
+```
+
+## Release Notes Workflow
+
+Before creating a release tag:
+
+1. Run `npm run release:prep -- <version>` to bump `package.json` and promote `CHANGELOG.md` `Unreleased` notes into a dated version section.
+2. Run `npm run release:verify -- v<version>` to verify tag, package version, and changelog section are aligned.
+3. Keep changelog entries grouped under `Added`, `Changed`, `Fixed`, and `Security` when applicable.
+4. Ensure user-visible behavior in release notes matches merged PRs.
+5. Create and push the version tag after checks are green.
+
+Example:
+
+```bash
+npm run release:prep -- 1.1.0 --dry-run
+npm run release:prep -- 1.1.0
+npm run release:verify -- v1.1.0
 ```
 
 ## Commands
