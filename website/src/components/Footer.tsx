@@ -28,6 +28,7 @@ export function Footer() {
         </div>
         <div className="cta__meta">
           <span>MIT licensed</span>
+          <span>Built by <a href="https://garrettsiegel.com/">Garrett Siegel</a></span>
           <span>TypeScript CLI</span>
           <span>Built for fast auth and local webhook testing</span>
         </div>

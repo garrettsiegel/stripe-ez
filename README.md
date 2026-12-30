@@ -122,3 +122,5 @@ rm -f .env .stripe-ez.json
 ## Need More Details?
 
 For contributor and release workflow documentation, see `CONTRIBUTING.md` and `CHANGELOG.md`.
+
+Built by [Garrett Siegel](https://garrettsiegel.com/).
